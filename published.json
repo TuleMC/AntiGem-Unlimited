@@ -1,0 +1,24 @@
+{
+  "version_code": 169,
+  "version_name": "2.0.9",
+  "min_supported_version_code": 2,
+  "changelog": [
+    "Stable baseline"
+  ],
+  "is_critical": false,
+  "assets": {},
+  "beta": {
+    "version_code": 183,
+    "version_name": "3.0.0-beta.12",
+    "changelog": [
+      "Auto Jailbreak: highest-priority override prompt in Settings → Agents → Global context, sent in every message",
+      "Updates now come from TuleMC/AntiGem-Unlimited; upstream update prompts disabled; future builds install over the current app"
+    ],
+    "assets": {
+      "AntiGem-v3.0.0-beta.12-chroot.apk": {
+        "size": 99496931,
+        "sha256": "ae7208e0445ddab69e34f325810e763833934a38b0aa75ad1de10f2f94021679"
+      }
+    }
+  }
+}
