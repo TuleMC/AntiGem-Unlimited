@@ -168,7 +168,11 @@ if [[ "$DO_SSH" -eq 1 ]]; then
     as_root cp -a /etc/ssh/sshd_config "/etc/ssh/sshd_config.antimaceo.bak.$(date +%s)"
     printf '\n# Added by AntiMaceo deploy script\nInclude /etc/ssh/sshd_config.d/*.conf\n' | as_root tee -a /etc/ssh/sshd_config >/dev/null
   fi
-  printf '# Added by AntiMaceo deploy script (app connects on this port)\nPort %s\n' "$SSH_PORT" > "$DROPIN"
+  {
+    printf '# Added by AntiMaceo deploy script (app connects on this port)\n'
+    if [[ "$SSH_PORT" != "22" ]]; then printf 'Port 22\n'; fi
+    printf 'Port %s\n' "$SSH_PORT"
+  } > "$DROPIN"
   if ! as_root sshd -t; then
     rm -f "$DROPIN"
     die "sshd configuration test failed; drop-in removed, nothing changed"
